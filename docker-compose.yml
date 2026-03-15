@@ -1,0 +1,51 @@
+# ============================================
+# MindQuest — Docker Compose
+# Lance le backend, le frontend, et Qdrant
+# ============================================
+
+version: '3.8'
+
+services:
+  # Base vectorielle Qdrant pour le RAG
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: mindquest-qdrant
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    restart: unless-stopped
+
+  # Backend FastAPI
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: mindquest-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./backend/.env
+    depends_on:
+      - qdrant
+    environment:
+      - QDRANT_URL=http://qdrant:6333
+    volumes:
+      - ./backend:/app
+    restart: unless-stopped
+
+  # Frontend React (Vite)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: mindquest-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  qdrant_data:

@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   MindQuest — Design System RPG
+   ============================================ */
+
+@layer base {
+  :root {
+    --color-bg-primary: #0a0a1a;
+    --color-bg-secondary: #12122a;
+    --color-bg-card: #1a1a3a;
+    --color-text-primary: #e8e8f0;
+    --color-text-secondary: #9898b8;
+    --color-accent: #8040ff;
+    --color-accent-glow: rgba(128, 64, 255, 0.4);
+    --color-gold: #ffd700;
+    --color-health: #22c55e;
+    --color-danger: #ef4444;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    /* Texture de fond subtile */
+    background-image:
+      radial-gradient(ellipse at 20% 80%, rgba(106, 27, 255, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(128, 64, 255, 0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, rgba(30, 30, 80, 0.3) 0%, transparent 70%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  /* Scrollbar personnalisée */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-bg-secondary);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-accent);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #9960ff;
+  }
+}
+
+@layer components {
+  /* Carte glassmorphism RPG */
+  .card-glass {
+    @apply bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 shadow-lg;
+    transition: all 0.3s ease;
+  }
+
+  .card-glass:hover {
+    @apply bg-white/10 border-white/20;
+    box-shadow: 0 0 30px rgba(128, 64, 255, 0.15);
+  }
+
+  /* Bouton magique */
+  .btn-magic {
+    @apply px-6 py-3 rounded-xl font-semibold text-white transition-all duration-300;
+    background: linear-gradient(135deg, #6a1bff 0%, #8040ff 50%, #9b6aff 100%);
+    box-shadow: 0 4px 15px rgba(106, 27, 255, 0.3);
+  }
+
+  .btn-magic:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(106, 27, 255, 0.5);
+  }
+
+  .btn-magic:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 10px rgba(106, 27, 255, 0.3);
+  }
+
+  /* Badge d'émotion */
+  .emotion-badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold;
+    backdrop-filter: blur(10px);
+  }
+
+  /* Barre XP */
+  .xp-bar {
+    @apply h-3 rounded-full overflow-hidden;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .xp-bar-fill {
+    @apply h-full rounded-full transition-all duration-1000 ease-out;
+    background: linear-gradient(90deg, #6a1bff, #ffd700);
+  }
+
+  /* Texte gradient */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #9b6aff 0%, #ff6347 50%, #ffd700 100%);
+  }
+
+  /* Bordure animée */
+  .border-glow {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .border-glow::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(135deg, #6a1bff, #ff6347, #ffd700, #6a1bff);
+    background-size: 300% 300%;
+    animation: gradient-rotate 4s ease infinite;
+    opacity: 0.6;
+  }
+
+  @keyframes gradient-rotate {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  /* Particules de fond */
+  .particles {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: rgba(128, 64, 255, 0.3);
+    animation: float-particle linear infinite;
+  }
+
+  @keyframes float-particle {
+    0% {
+      transform: translateY(100vh) rotate(0deg);
+      opacity: 0;
+    }
+    20% {
+      opacity: 1;
+    }
+    80% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-10vh) rotate(720deg);
+      opacity: 0;
+    }
+  }
+}
+
+@layer utilities {
+  /* Utilitaire de lueur */
+  .glow-purple {
+    box-shadow: 0 0 20px rgba(128, 64, 255, 0.5), 0 0 40px rgba(128, 64, 255, 0.2);
+  }
+
+  .glow-gold {
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5), 0 0 40px rgba(255, 215, 0, 0.2);
+  }
+
+  .glow-red {
+    box-shadow: 0 0 20px rgba(255, 99, 71, 0.5), 0 0 40px rgba(255, 99, 71, 0.2);
+  }
+
+  .text-shadow-glow {
+    text-shadow: 0 0 10px rgba(128, 64, 255, 0.5), 0 0 30px rgba(128, 64, 255, 0.3);
+  }
+}

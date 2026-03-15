@@ -1,0 +1,126 @@
+{
+  "version": "1.0.0",
+  "description": "Ressources thérapeutiques pour MindQuest — basées sur les TCC (Thérapies Cognitivo-Comportementales)",
+  "resources": [
+    {
+      "id": "resp-001",
+      "title": "Respiration 4-7-8 pour l'Apaisement",
+      "category": "respiration",
+      "target_emotion": "fear",
+      "technique": "relaxation",
+      "content": "La technique de respiration 4-7-8 est une méthode puissante pour réduire l'anxiété. Inspirez par le nez pendant 4 secondes, retenez votre souffle pendant 7 secondes, puis expirez lentement par la bouche pendant 8 secondes. Répétez ce cycle 4 fois. Cette technique active le système nerveux parasympathique, qui contrebalance la réponse de stress. Pratiquée régulièrement, elle peut réduire significativement les niveaux d'anxiété et améliorer la qualité du sommeil."
+    },
+    {
+      "id": "resp-002",
+      "title": "Respiration Diaphragmatique",
+      "category": "respiration",
+      "target_emotion": "anger",
+      "technique": "relaxation",
+      "content": "La respiration diaphragmatique (ou abdominale) est essentielle pour gérer la colère. Placez une main sur votre poitrine et l'autre sur votre ventre. Inspirez lentement par le nez en gonflant le ventre (pas la poitrine). Expirez lentement par la bouche. Le but est que seule la main sur le ventre bouge. Cette technique réduit la tension musculaire et ralentit le rythme cardiaque, aidant à désamorcer les réactions de colère."
+    },
+    {
+      "id": "cog-001",
+      "title": "Restructuration Cognitive — Identifier les Pensées Automatiques",
+      "category": "cognitif",
+      "target_emotion": "sadness",
+      "technique": "TCC",
+      "content": "La restructuration cognitive est au cœur des TCC. Quand vous ressentez de la tristesse, identifiez la pensée automatique qui l'accompagne (ex: 'Je ne suis bon à rien'). Ensuite, examinez les preuves pour ET contre cette pensée. Formulez une pensée alternative plus équilibrée (ex: 'J'ai des difficultés dans ce domaine, mais j'ai réussi dans d'autres'). Ce processus affaiblit progressivement les schémas de pensée négatifs."
+    },
+    {
+      "id": "cog-002",
+      "title": "Journal des Pensées — Technique des 3 Colonnes",
+      "category": "journal",
+      "target_emotion": "sadness",
+      "technique": "TCC",
+      "content": "Le journal des pensées à 3 colonnes est un outil TCC fondamental. Colonne 1 : Situation (que s'est-il passé?). Colonne 2 : Pensée automatique (qu'ai-je pensé?) et émotion ressentie (0-100%). Colonne 3 : Pensée alternative réaliste et nouvelle émotion (0-100%). Pratiqué quotidiennement, ce journal aide à prendre du recul sur les pensées négatives et à développer des schémas de pensée plus adaptatifs."
+    },
+    {
+      "id": "mind-001",
+      "title": "Méditation de Pleine Conscience — Scan Corporel",
+      "category": "méditation",
+      "target_emotion": "fear",
+      "technique": "pleine_conscience",
+      "content": "Le scan corporel est une méditation guidée où vous portez attention à chaque partie de votre corps, des pieds à la tête. Allongez-vous confortablement. Fermez les yeux. Commencez par observer les sensations dans vos pieds, puis remontez progressivement : chevilles, mollets, genoux, cuisses, bassin, ventre, poitrine, mains, bras, épaules, cou, visage. À chaque zone, notez les tensions sans les juger et laissez-les se relâcher naturellement."
+    },
+    {
+      "id": "mind-002",
+      "title": "Ancrage 5-4-3-2-1 — Technique de Grounding",
+      "category": "méditation",
+      "target_emotion": "fear",
+      "technique": "pleine_conscience",
+      "content": "L'ancrage sensoriel 5-4-3-2-1 est une technique de grounding rapide pour l'anxiété et les crises de panique. Identifiez : 5 choses que vous voyez, 4 choses que vous pouvez toucher, 3 choses que vous entendez, 2 choses que vous sentez (odeur), 1 chose que vous pouvez goûter. Cette technique ramène votre attention au moment présent et interrompt les spirales anxieuses."
+    },
+    {
+      "id": "mvt-001",
+      "title": "Marche Consciente pour la Régulation Émotionnelle",
+      "category": "mouvement",
+      "target_emotion": "anger",
+      "technique": "activation_comportementale",
+      "content": "La marche consciente combine le mouvement physique et la pleine conscience. Marchez à un rythme naturel en portant attention à chaque pas : le contact du pied avec le sol, le transfert de poids, le mouvement des jambes. Synchronisez votre respiration avec vos pas (ex: 4 pas en inspirant, 6 pas en expirant). L'exercice physique libère des endorphines qui contrebalancent la colère, tandis que l'attention consciente prévient la rumination."
+    },
+    {
+      "id": "soc-001",
+      "title": "Connexion Sociale — L'Art de la Communication Non-Violente",
+      "category": "social",
+      "target_emotion": "sadness",
+      "technique": "communication",
+      "content": "La Communication Non-Violente (CNV) de Marshall Rosenberg aide à exprimer ses émotions de manière authentique. 4 étapes : 1) Observation sans jugement ('Quand je vois...'), 2) Sentiment ('Je me sens...'), 3) Besoin ('Parce que j'ai besoin de...'), 4) Demande concrète ('Serais-tu d'accord pour...?'). Cette méthode réduit l'isolement social associé à la tristesse en facilitant des échanges authentiques."
+    },
+    {
+      "id": "crea-001",
+      "title": "Art-Thérapie — Expression par le Dessin Émotionnel",
+      "category": "créativité",
+      "target_emotion": "all",
+      "technique": "art_therapie",
+      "content": "Le dessin émotionnel est une technique d'art-thérapie accessible à tous, même sans talent artistique. Prenez des couleurs et du papier. Sans réfléchir, dessinez ce que vous ressentez — formes, couleurs, lignes. Il n'y a pas de 'bon' dessin. L'objectif est d'externaliser l'émotion, de la rendre visible et tangible. Après le dessin, observez-le : que voyez-vous? Que ressentez-vous? Cette mise à distance aide à mieux comprendre et réguler ses émotions."
+    },
+    {
+      "id": "grat-001",
+      "title": "Journal de Gratitude — Les 3 Bonheurs du Jour",
+      "category": "gratitude",
+      "target_emotion": "joy",
+      "technique": "psychologie_positive",
+      "content": "Le journal de gratitude est l'un des exercices les plus validés en psychologie positive. Chaque soir, notez 3 moments positifs de votre journée, même les plus petits (un bon café, un sourire, un rayon de soleil). Pour chaque moment, décrivez : ce qui s'est passé, pourquoi c'était positif, et votre rôle dans ce moment. La recherche montre qu'après 3 semaines de pratique quotidienne, le niveau de bien-être subjectif augmente significativement."
+    },
+    {
+      "id": "defi-001",
+      "title": "Défi Cognitif — Identifier les Distorsions de Pensée",
+      "category": "défi_cognitif",
+      "target_emotion": "sadness",
+      "technique": "TCC",
+      "content": "Les distorsions cognitives sont des erreurs de raisonnement qui amplifient les émotions négatives. Les principales : Pensée tout-ou-rien ('C'est un échec total'), Surgénéralisation ('Ça arrive TOUJOURS'), Lecture de pensée ('Il pense que je suis nul'), Catastrophisation ('Ce sera forcément terrible'), Filtre mental (ne voir que le négatif). Quand vous repérez une distorsion, nommez-la et reformulez la pensée de manière plus réaliste."
+    },
+    {
+      "id": "act-001",
+      "title": "Activation Comportementale — Plan d'Activités Plaisantes",
+      "category": "mouvement",
+      "target_emotion": "sadness",
+      "technique": "activation_comportementale",
+      "content": "L'activation comportementale est une technique TCC clé contre la dépression. Le principe : quand on est triste, on a tendance à éviter les activités, ce qui renforce la tristesse (cercle vicieux). La solution : planifier des activités plaisantes ou gratifiantes, même petites. Faites une liste de 10 activités qui vous font (ou vous faisaient) plaisir. Planifiez-en une chaque jour. Notez votre humeur avant et après (0-10). Progressivement, le cercle vicieux se transforme en cercle vertueux."
+    },
+    {
+      "id": "auto-001",
+      "title": "Auto-Compassion — La Lettre Bienveillante",
+      "category": "journal",
+      "target_emotion": "all",
+      "technique": "auto_compassion",
+      "content": "L'auto-compassion (Kristin Neff) comporte 3 composantes : bienveillance envers soi, humanité commune, pleine conscience. Exercice de la lettre bienveillante : Écrivez-vous une lettre comme vous l'écririez à un ami cher qui traverse la même difficulté. Utilisez un ton chaleureux et compréhensif. Rappelez que la souffrance fait partie de l'expérience humaine. Cette pratique réduit l'auto-critique et augmente la résilience émotionnelle."
+    },
+    {
+      "id": "surp-001",
+      "title": "Curiosité Ouverte — Explorer l'Inattendu",
+      "category": "défi_cognitif",
+      "target_emotion": "surprise",
+      "technique": "flexibilite_cognitive",
+      "content": "Face à la surprise, cultivez la curiosité plutôt que la résistance. Technique : Quand quelque chose d'inattendu arrive, posez-vous 3 questions : 1) Qu'est-ce que cette situation m'apprend? 2) Quelle opportunité cache-t-elle? 3) Comment puis-je m'adapter? Cette approche développe la flexibilité cognitive et transforme l'incertitude en source d'apprentissage plutôt qu'en source de stress."
+    },
+    {
+      "id": "love-001",
+      "title": "Méditation de Bienveillance Aimante (Metta)",
+      "category": "méditation",
+      "target_emotion": "love",
+      "technique": "pleine_conscience",
+      "content": "La méditation Metta (bienveillance aimante) cultive l'amour et la compassion. Asseyez-vous confortablement. Répétez mentalement : 'Que je sois heureux. Que je sois en paix. Que je sois en sécurité.' Puis étendez ces souhaits à un proche, puis à une personne neutre, puis à une personne difficile, puis à tous les êtres. Cette pratique renforce les émotions positives et les connexions sociales."
+    }
+  ]
+}
