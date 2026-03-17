@@ -1,0 +1,177 @@
+[
+  {
+    "id": 1,
+    "category": "anxiété",
+    "technique": "Respiration 4-7-8",
+    "description": "Technique de respiration apaisante pour réduire l'anxiété. Inspire pendant 4 secondes, retiens pendant 7 secondes, expire pendant 8 secondes.",
+    "exercise": "Assieds-toi confortablement. Ferme les yeux. Inspire par le nez pendant 4 secondes, retiens ton souffle pendant 7 secondes, puis expire lentement par la bouche pendant 8 secondes. Répète 4 cycles."
+  },
+  {
+    "id": 2,
+    "category": "anxiété",
+    "technique": "Ancrage sensoriel 5-4-3-2-1",
+    "description": "Exercice d'ancrage qui ramène l'attention au moment présent en utilisant les 5 sens pour briser le cycle anxieux.",
+    "exercise": "Nomme 5 choses que tu vois, 4 que tu peux toucher, 3 que tu entends, 2 que tu sens (odeurs), et 1 que tu peux goûter. Prends ton temps pour chacune."
+  },
+  {
+    "id": 3,
+    "category": "anxiété",
+    "technique": "Exposition graduelle",
+    "description": "Technique CBT consistant à affronter progressivement les situations anxiogènes, en commençant par les moins stressantes.",
+    "exercise": "Identifie ce qui te rend anxieux. Crée une échelle de 0 à 10. Commence par une situation notée 2 ou 3. Expose-toi à cette situation pendant quelques minutes, puis note comment ton anxiété diminue naturellement."
+  },
+  {
+    "id": 4,
+    "category": "anxiété",
+    "technique": "Décatastrophisation",
+    "description": "Remettre en question les pensées catastrophiques en examinant la probabilité réelle du pire scénario et les alternatives.",
+    "exercise": "Écris ta pensée anxieuse. Demande-toi : Quelle est la probabilité que cela arrive vraiment ? Quel est le pire scénario ? Le meilleur ? Le plus probable ? Comment je ferais face si ça arrivait ?"
+  },
+  {
+    "id": 5,
+    "category": "tristesse",
+    "technique": "Activation comportementale",
+    "description": "Technique CBT qui combat la dépression en planifiant des activités agréables, même petites, pour briser le cercle de l'inactivité.",
+    "exercise": "Liste 3 activités qui te faisaient plaisir avant. Choisis la plus simple. Planifie-la pour aujourd'hui, même pour 10 minutes. Note ton humeur avant et après l'activité sur une échelle de 1 à 10."
+  },
+  {
+    "id": 6,
+    "category": "tristesse",
+    "technique": "Journal de gratitude",
+    "description": "Écrire régulièrement des choses pour lesquelles on est reconnaissant aide à recadrer la perspective et à contrebalancer les biais négatifs.",
+    "exercise": "Chaque soir, écris 3 choses positives qui se sont passées aujourd'hui, même petites (un bon repas, un rayon de soleil, un sourire). Note pourquoi elles étaient positives pour toi."
+  },
+  {
+    "id": 7,
+    "category": "tristesse",
+    "technique": "Restructuration cognitive",
+    "description": "Identifier et remettre en question les pensées automatiques négatives pour les remplacer par des pensées plus équilibrées et réalistes.",
+    "exercise": "Quand tu as une pensée négative, écris-la. Identifie la distorsion cognitive (tout ou rien, généralisation, filtre mental). Reformule-la de façon plus équilibrée et réaliste."
+  },
+  {
+    "id": 8,
+    "category": "tristesse",
+    "technique": "Auto-compassion",
+    "description": "Se traiter avec la même bienveillance qu'on offrirait à un ami proche traversant un moment difficile.",
+    "exercise": "Pose ta main sur ton cœur. Dis-toi : 'C'est un moment difficile. La souffrance fait partie de la vie. Puis-je être bienveillant envers moi-même en ce moment ?' Respire calmement pendant 2 minutes."
+  },
+  {
+    "id": 9,
+    "category": "colère",
+    "technique": "Time-out cognitif",
+    "description": "Prendre une pause de 20 minutes minimum quand la colère monte, car le corps a besoin de ce temps pour se calmer physiologiquement.",
+    "exercise": "Dès que tu sens la colère monter, dis 'Je prends une pause'. Éloigne-toi de la situation. Marche, bois de l'eau, respire. Reviens seulement quand ton rythme cardiaque s'est normalisé."
+  },
+  {
+    "id": 10,
+    "category": "colère",
+    "technique": "Relaxation musculaire progressive",
+    "description": "Contracter puis relâcher les groupes musculaires pour libérer la tension physique associée à la colère.",
+    "exercise": "Commence par les pieds : contracte fort pendant 5 secondes, puis relâche. Monte progressivement : mollets, cuisses, abdomen, poings, bras, épaules, visage. Sens la différence entre tension et détente."
+  },
+  {
+    "id": 11,
+    "category": "colère",
+    "technique": "Expression assertive",
+    "description": "Exprimer ses besoins et frustrations de manière claire et respectueuse, sans agressivité ni passivité.",
+    "exercise": "Utilise la formule : 'Quand [situation], je me sens [émotion], parce que [besoin]. J'aimerais [demande concrète].' Écris ta phrase et relis-la pour vérifier qu'elle est respectueuse."
+  },
+  {
+    "id": 12,
+    "category": "pensées négatives",
+    "technique": "Tableau des pensées",
+    "description": "Outil CBT central pour identifier, examiner et restructurer les pensées automatiques négatives en utilisant les preuves pour et contre.",
+    "exercise": "Colonnes à remplir : 1. Situation, 2. Pensée automatique, 3. Émotion ressentie (0-100%), 4. Preuves POUR la pensée, 5. Preuves CONTRE, 6. Pensée alternative équilibrée, 7. Nouvelle émotion (0-100%)."
+  },
+  {
+    "id": 13,
+    "category": "pensées négatives",
+    "technique": "Défusion cognitive",
+    "description": "Observer ses pensées sans s'y identifier. Les pensées ne sont pas des faits, elles sont comme des nuages qui passent.",
+    "exercise": "Quand une pensée négative apparaît, dis-toi : 'Je remarque que j'ai la pensée que...' au lieu de la vivre comme une vérité. Observe-la passer comme un nuage dans le ciel, sans la retenir."
+  },
+  {
+    "id": 14,
+    "category": "pensées négatives",
+    "technique": "Double standard",
+    "description": "Se demander ce qu'on dirait à un ami dans la même situation pour révéler notre double standard de dureté envers soi-même.",
+    "exercise": "Écris ta pensée négative. Imagine qu'un ami te dit exactement la même chose sur lui-même. Que lui répondrais-tu ? Écris cette réponse bienveillante. Applique-la à toi-même."
+  },
+  {
+    "id": 15,
+    "category": "respiration",
+    "technique": "Respiration diaphragmatique",
+    "description": "Respiration profonde utilisant le diaphragme plutôt que la poitrine, activant le système nerveux parasympathique pour calmer le corps.",
+    "exercise": "Place une main sur ta poitrine et l'autre sur ton ventre. Inspire par le nez : seule la main du ventre doit bouger. Expire lentement par la bouche. La main sur la poitrine reste immobile. Pratique 3 minutes."
+  },
+  {
+    "id": 16,
+    "category": "respiration",
+    "technique": "Cohérence cardiaque",
+    "description": "Respirer à un rythme de 6 cycles par minute pendant 5 minutes pour synchroniser le cœur et le cerveau, réduisant stress et anxiété.",
+    "exercise": "Inspire pendant 5 secondes, expire pendant 5 secondes. Continue ce rythme régulier pendant 5 minutes. Fais cet exercice 3 fois par jour (matin, midi, soir) pour un effet durable."
+  },
+  {
+    "id": 17,
+    "category": "mindfulness",
+    "technique": "Scan corporel",
+    "description": "Exercice de pleine conscience qui consiste à porter son attention successivement sur chaque partie du corps pour développer la conscience corporelle.",
+    "exercise": "Allonge-toi ou assieds-toi. Ferme les yeux. Porte ton attention sur tes orteils, puis remonte lentement : pieds, jambes, bassin, ventre, poitrine, mains, bras, cou, visage. Note les sensations sans juger. Durée : 10 minutes."
+  },
+  {
+    "id": 18,
+    "category": "mindfulness",
+    "technique": "Méditation du moment présent",
+    "description": "Entraîner l'esprit à rester dans le moment présent plutôt que de ruminer le passé ou anticiper le futur.",
+    "exercise": "Assieds-toi confortablement. Concentre-toi sur ta respiration naturelle. Quand ton esprit vagabonde, note-le doucement ('pensée') et ramène ton attention à la respiration. Commence par 3 minutes, augmente progressivement."
+  },
+  {
+    "id": 19,
+    "category": "mindfulness",
+    "technique": "Manger en pleine conscience",
+    "description": "Transformer un repas en exercice de mindfulness en portant une attention complète à chaque bouchée, ses textures, saveurs et sensations.",
+    "exercise": "Choisis un aliment simple (un raisin, un carré de chocolat). Observe-le pendant 30 secondes. Sens son odeur. Place-le en bouche sans mâcher. Note la texture. Mâche lentement, note chaque saveur. Avale consciemment."
+  },
+  {
+    "id": 20,
+    "category": "anxiété",
+    "technique": "Questionnement socratique",
+    "description": "Poser des questions guidées pour examiner la validité des croyances anxieuses et développer une perspective plus nuancée.",
+    "exercise": "Face à une pensée anxieuse, demande-toi : Est-ce un fait ou une opinion ? Quelle preuve soutient cette pensée ? Quelle preuve la contredit ? Y a-t-il une autre explication possible ? Que me dirait un ami ?"
+  },
+  {
+    "id": 21,
+    "category": "colère",
+    "technique": "Remise en perspective temporelle",
+    "description": "Prendre du recul en se demandant quelle importance aura cette situation dans le futur pour relativiser la colère.",
+    "exercise": "Demande-toi : Est-ce que cette situation aura de l'importance dans 1 heure ? Dans 1 semaine ? Dans 1 an ? Dans 5 ans ? Note comment la perspective change avec le temps."
+  },
+  {
+    "id": 22,
+    "category": "tristesse",
+    "technique": "Planification d'activités plaisantes",
+    "description": "Programmer des activités agréables dans sa journée pour contrer l'envie de s'isoler et d'arrêter les activités quand on est triste.",
+    "exercise": "Identifie 5 activités simples qui te font du bien (marcher, écouter de la musique, cuisiner...). Place-en au moins une dans ta journée de demain, à une heure précise. Considère-la comme un rendez-vous important."
+  },
+  {
+    "id": 23,
+    "category": "mindfulness",
+    "technique": "Marche consciente",
+    "description": "Transformer une marche ordinaire en pratique méditative en portant attention à chaque pas, chaque sensation dans les pieds et les jambes.",
+    "exercise": "Marche lentement pendant 5 minutes. Sens le contact de tes pieds avec le sol. Note le transfert de poids d'un pied à l'autre. Observe ton environnement comme si tu le voyais pour la première fois."
+  },
+  {
+    "id": 24,
+    "category": "pensées négatives",
+    "technique": "Flèche descendante",
+    "description": "Technique CBT pour identifier les croyances profondes derrière les pensées automatiques en demandant 'Et si c'était vrai, qu'est-ce que ça voudrait dire ?'",
+    "exercise": "Pars de ta pensée négative. Demande : 'Si c'est vrai, qu'est-ce que ça signifie pour moi ?' Répète jusqu'à atteindre la croyance fondamentale. Puis examine si cette croyance est vraiment absolue."
+  },
+  {
+    "id": 25,
+    "category": "respiration",
+    "technique": "Respiration alternée (Nadi Shodhana)",
+    "description": "Technique de respiration alternant les narines pour équilibrer le système nerveux et calmer l'esprit.",
+    "exercise": "Bouche la narine droite avec le pouce. Inspire par la narine gauche pendant 4 secondes. Bouche les deux narines, retiens 2 secondes. Libère la narine droite, expire 4 secondes. Alterne. Fais 5 cycles."
+  }
+]

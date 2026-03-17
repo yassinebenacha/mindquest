@@ -1,0 +1,24 @@
+# MindQuest — Configuration Render.com
+
+services:
+  - type: web
+    name: mindquest-api
+    runtime: python
+    region: frankfurt
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    rootDir: backend
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: PYTHON_VERSION
+        value: "3.11"
+      - key: FRONTEND_URL
+        sync: false
+      - key: QDRANT_URL
+        value: ""
+      - key: EMBEDDING_MODEL
+        value: "all-MiniLM-L6-v2"
+    healthCheckPath: /api/health
+    autoDeploy: true

@@ -33,6 +33,21 @@ export async function analyzeEmotion(text) {
 }
 
 /**
+ * Détecte l'émotion simplifiée (format FR + emoji).
+ * @param {string} text — Texte à analyser
+ * @returns {Promise<Object>} — { emotion, emotion_fr, emoji, confidence, all_scores }
+ */
+export async function detectEmotion(text) {
+  try {
+    const response = await api.post('/api/emotion', { text });
+    return response.data;
+  } catch (error) {
+    console.error('Erreur détection émotion:', error);
+    throw error;
+  }
+}
+
+/**
  * Génère une quête thérapeutique.
  * @param {Object} params — Paramètres de la quête
  * @returns {Promise<Object>} — Quête générée

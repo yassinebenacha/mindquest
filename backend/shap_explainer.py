@@ -332,6 +332,54 @@ class ShapExplainer:
 
         return " ".join(explanation_parts)
 
+    def explain_simple(self, text: str, emotion: str) -> dict:
+        """
+        Explication simplifiée : retourne les top 5 mots influents.
+
+        Args:
+            text: Le texte à expliquer.
+            emotion: L'émotion détectée (str, ex: "fear").
+
+        Returns:
+            dict: {
+                "text": str,
+                "emotion": str,
+                "top_words": [{"word": str, "weight": float, "direction": "positive"|"negative"}],
+                "explanation": str
+            }
+        """
+        try:
+            emotion_type = EmotionType(emotion)
+        except ValueError:
+            emotion_type = EmotionType.JOY
+
+        # Créer un EmotionResult minimal
+        emotion_result = EmotionResult(
+            text=text,
+            dominant_emotion=emotion_type,
+            confidence=0.8,
+            all_emotions=[],
+        )
+
+        # Utiliser la méthode explain existante
+        shap_result = self.explain(text, emotion_result)
+
+        # Extraire les top 5 mots
+        top_words = []
+        for tc in shap_result.token_contributions[:5]:
+            top_words.append({
+                "word": tc.token,
+                "weight": round(abs(tc.contribution), 4),
+                "direction": "positive" if tc.contribution > 0 else "negative",
+            })
+
+        return {
+            "text": text,
+            "emotion": emotion,
+            "top_words": top_words,
+            "explanation": shap_result.explanation_text,
+        }
+
 
 # Instance globale (singleton)
 shap_explainer = ShapExplainer()

@@ -50,11 +50,49 @@ sessions: dict[str, dict] = {}
 # Lifecycle de l'application
 # ============================================
 
+# Cache des quêtes récentes (éviter appels Gemini répétés)
+import asyncio
+import functools
+import time as _time
+
+_quest_cache: dict[str, tuple[float, dict]] = {}  # key → (timestamp, quest)
+QUEST_CACHE_TTL = 300  # 5 minutes
+
+
+def _get_cached_quest(emotion: str, level: int):
+    """Retourne une quête en cache si elle existe et n'a pas expiré."""
+    key = f"{emotion}_{level}"
+    if key in _quest_cache:
+        ts, quest = _quest_cache[key]
+        if _time.time() - ts < QUEST_CACHE_TTL:
+            return quest
+        del _quest_cache[key]
+    return None
+
+
+def _set_cached_quest(emotion: str, level: int, quest: dict):
+    """Met en cache une quête. Max 50 entrées."""
+    key = f"{emotion}_{level}"
+    if len(_quest_cache) >= 50:
+        oldest = min(_quest_cache, key=lambda k: _quest_cache[k][0])
+        del _quest_cache[oldest]
+    _quest_cache[key] = (_time.time(), quest)
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Gestion du cycle de vie de l'application."""
     logger.info("🚀 MindQuest API démarrage...")
-    logger.info(f"📊 Ressources RAG chargées : {rag_engine.resource_count}")
+    logger.info(f"📊 Ressources RAG chargées : {rag_engine.resource_count} (dont {rag_engine.cbt_count} CBT)")
+
+    # Préchargement du modèle DistilBERT (une seule fois)
+    try:
+        logger.info("🧠 Préchargement du modèle DistilBERT...")
+        emotion_detector.detect("warmup")
+        logger.info("✅ Modèle DistilBERT prêt !")
+    except Exception as e:
+        logger.warning(f"⚠️ Préchargement échoué (lazy-load au 1er appel) : {e}")
+
     yield
     logger.info("👋 MindQuest API arrêt...")
 
@@ -155,6 +193,86 @@ async def analyze_emotion(request: AnalyzeRequest):
         )
 
 
+@app.post("/api/emotion", tags=["Émotions"])
+async def detect_emotion(request: AnalyzeRequest):
+    """
+    Détecte l'émotion dominante dans un texte (format simplifié).
+
+    - **text** : Le texte à analyser
+
+    Retourne l'émotion EN/FR, l'emoji et le score de confiance.
+    """
+    try:
+        logger.info(f"[/api/emotion] Analyse : '{request.text[:50]}...'")
+        result = emotion_detector.detect_simple(request.text)
+        return result
+
+    except ValueError as e:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=str(e),
+        )
+    except RuntimeError as e:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=f"Service de détection indisponible : {e}",
+        )
+    except Exception as e:
+        logger.error(f"Erreur /api/emotion : {e}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Erreur interne lors de la détection.",
+        )
+
+
+@app.post("/api/quest/generate", tags=["Quêtes"])
+async def generate_quest_v2(request: dict):
+    """
+    Génère une quête thérapeutique (format v2) adaptée à l'émotion.
+
+    - **emotion** : L'émotion détectée (fear, sadness, anger, joy, surprise, love)
+    - **player_level** : Niveau actuel du joueur (int, défaut: 1)
+
+    Retourne : Quest v2 avec id, title, description, emotion_target, steps, reward, difficulty.
+    """
+    try:
+        emotion = request.get("emotion", "joy")
+        player_level = request.get("player_level", 1)
+
+        # Vérifier le cache
+        cached = _get_cached_quest(emotion, player_level)
+        if cached:
+            logger.info(f"[Quest v2] Cache hit : {emotion}_{player_level}")
+            return cached
+
+        # Générer avec timeout 30s
+        logger.info(f"[Quest v2] Génération : émotion={emotion}, level={player_level}")
+        try:
+            quest = await asyncio.wait_for(
+                quest_generator.generate_v2(emotion, player_level),
+                timeout=30.0,
+            )
+        except asyncio.TimeoutError:
+            logger.warning(f"[Quest v2] Timeout Gemini, fallback utilisé")
+            quest = quest_generator._fallback_quest_v2(
+                emotion, player_level,
+                quest_generator.QUEST_ADAPTATION.get(emotion, quest_generator.QUEST_ADAPTATION["joy"]),
+                str(uuid.uuid4()),
+                player_level * 10 + 50,
+            )
+
+        # Mettre en cache
+        _set_cached_quest(emotion, player_level, quest)
+        return quest
+
+    except Exception as e:
+        logger.error(f"Erreur /api/quest/generate : {e}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Erreur lors de la génération de la quête.",
+        )
+
+
 @app.post("/api/quest", response_model=Quest, tags=["Quêtes"])
 async def generate_quest(request: QuestRequest):
     """
@@ -183,6 +301,54 @@ async def generate_quest(request: QuestRequest):
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Erreur lors de la génération de la quête.",
+        )
+
+
+@app.post("/api/chat/mentor", tags=["Chat Mentor"])
+async def chat_mentor(request: dict):
+    """
+    Chat avec le mentor Sage, guidé par les connaissances CBT.
+    Utilise le moteur RAG + Gemini pour des réponses contextualisées.
+
+    - **message** : Le message du joueur
+    - **emotion** : L'émotion détectée (sadness, joy, anger, fear, love, surprise)
+    - **history** : Historique de la conversation (optionnel) [{role, content}]
+
+    Retourne : {reply, technique_used}
+    """
+    try:
+        message = request.get("message", "").strip()
+        emotion = request.get("emotion", "joy")
+        history = request.get("history", [])
+
+        if not message:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Le message ne peut pas être vide.",
+            )
+
+        logger.info(f"[Chat Mentor] message='{message[:50]}...', émotion={emotion}")
+        try:
+            result = await asyncio.wait_for(
+                rag_engine.chat(message, emotion, history),
+                timeout=30.0,
+            )
+        except asyncio.TimeoutError:
+            logger.warning("[Chat Mentor] Timeout Gemini, réponse de secours")
+            result = {
+                "reply": "🛡️ Brave aventurier, le Sage a besoin d'un moment de méditation. "
+                         "En attendant, prends une grande inspiration et expire lentement. ✨",
+                "technique_used": "Respiration consciente (fallback)",
+            }
+        return result
+
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Erreur /api/chat/mentor : {e}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Erreur lors du chat avec le mentor.",
         )
 
 
@@ -348,6 +514,196 @@ async def get_session(session_id: str):
         )
 
     return sessions[session_id]
+
+
+# ============================================
+# Sessions persistantes (fichier JSON)
+# ============================================
+
+import json
+from pathlib import Path
+
+SESSIONS_FILE = Path(__file__).parent / "data" / "sessions.json"
+
+
+def _load_persisted_sessions() -> list[dict]:
+    """Charge les sessions depuis le fichier JSON."""
+    try:
+        if SESSIONS_FILE.exists():
+            with open(SESSIONS_FILE, "r", encoding="utf-8") as f:
+                return json.load(f)
+    except Exception as e:
+        logger.error(f"Erreur chargement sessions : {e}")
+    return []
+
+
+def _save_persisted_sessions(data: list[dict]) -> None:
+    """Sauvegarde les sessions dans le fichier JSON."""
+    try:
+        SESSIONS_FILE.parent.mkdir(parents=True, exist_ok=True)
+        with open(SESSIONS_FILE, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+    except Exception as e:
+        logger.error(f"Erreur sauvegarde sessions : {e}")
+
+
+@app.post("/api/session", tags=["Sessions"])
+async def save_session(request: dict):
+    """
+    Sauvegarde une entrée de session persistante.
+
+    Body: {
+        "player_id": str,
+        "text_snippet": str,
+        "emotion": str,
+        "confidence": float,
+        "quest_completed": bool
+    }
+    """
+    try:
+        entry = {
+            "id": str(uuid.uuid4()),
+            "player_id": request.get("player_id", "default"),
+            "timestamp": datetime.utcnow().isoformat(),
+            "text_snippet": request.get("text_snippet", "")[:100],
+            "emotion": request.get("emotion", "joy"),
+            "confidence": request.get("confidence", 0.0),
+            "quest_completed": request.get("quest_completed", False),
+        }
+
+        data = _load_persisted_sessions()
+        data.append(entry)
+        _save_persisted_sessions(data)
+
+        logger.info(f"[Session] Entrée sauvegardée pour joueur {entry['player_id']}")
+        return {"status": "ok", "session_id": entry["id"]}
+
+    except Exception as e:
+        logger.error(f"Erreur sauvegarde session : {e}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Erreur sauvegarde session.",
+        )
+
+
+@app.get("/api/report/{player_id}", tags=["Rapport Médecin"])
+async def get_report(player_id: str):
+    """
+    Génère un rapport pour le dashboard médecin.
+
+    Retourne : {
+        "player_id": str,
+        "timeline": [...],
+        "shap_insights": [...],
+        "wellbeing_score": int (0-100),
+        "quests_stats": { "completed": int, "total": int }
+    }
+    """
+    try:
+        all_sessions = _load_persisted_sessions()
+        player_sessions = [s for s in all_sessions if s.get("player_id") == player_id]
+
+        if not player_sessions:
+            return {
+                "player_id": player_id,
+                "timeline": [],
+                "shap_insights": [],
+                "wellbeing_score": 50,
+                "quests_stats": {"completed": 0, "total": 0},
+            }
+
+        # Construire la timeline
+        timeline = []
+        for s in player_sessions:
+            timeline.append({
+                "timestamp": s.get("timestamp"),
+                "emotion": s.get("emotion"),
+                "confidence": s.get("confidence", 0),
+            })
+
+        # Compter les émotions
+        emotion_counts = {}
+        for s in player_sessions:
+            em = s.get("emotion", "joy")
+            emotion_counts[em] = emotion_counts.get(em, 0) + 1
+
+        nb_joy = emotion_counts.get("joy", 0)
+        nb_fear = emotion_counts.get("fear", 0)
+        nb_sadness = emotion_counts.get("sadness", 0)
+        nb_anger = emotion_counts.get("anger", 0)
+        nb_love = emotion_counts.get("love", 0)
+        nb_surprise = emotion_counts.get("surprise", 0)
+
+        # Quêtes
+        quests_completed = sum(1 for s in player_sessions if s.get("quest_completed"))
+        quests_total = len(player_sessions)
+
+        # Calcul du wellbeing score
+        raw_score = (
+            nb_joy * 20
+            + nb_love * 15
+            + nb_surprise * 10
+            - nb_fear * 10
+            - nb_sadness * 8
+            - nb_anger * 5
+            + quests_completed * 5
+        )
+        wellbeing_score = max(0, min(100, int(50 + raw_score)))
+
+        # SHAP insights (top textes récents)
+        shap_insights = []
+        recent_texts = [s for s in player_sessions if s.get("text_snippet")][-5:]
+        for s in recent_texts:
+            try:
+                insight = shap_explainer.explain_simple(
+                    s["text_snippet"], s.get("emotion", "joy")
+                )
+                shap_insights.append(insight)
+            except Exception:
+                pass
+
+        logger.info(f"[Report] player={player_id}, score={wellbeing_score}, sessions={len(player_sessions)}")
+
+        return {
+            "player_id": player_id,
+            "timeline": timeline,
+            "shap_insights": shap_insights,
+            "wellbeing_score": wellbeing_score,
+            "quests_stats": {"completed": quests_completed, "total": quests_total},
+            "emotion_counts": emotion_counts,
+        }
+
+    except Exception as e:
+        logger.error(f"Erreur rapport médecin : {e}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Erreur génération du rapport.",
+        )
+
+
+@app.post("/api/shap/explain", tags=["Explicabilité"])
+async def shap_explain_simple(request: dict):
+    """
+    Explication SHAP simplifiée.
+
+    Body: {"text": str, "emotion": str}
+    Retourne : {text, emotion, top_words, explanation}
+    """
+    try:
+        text = request.get("text", "").strip()
+        emotion = request.get("emotion", "joy")
+
+        if not text:
+            raise HTTPException(status_code=400, detail="Le texte ne peut pas être vide.")
+
+        result = shap_explainer.explain_simple(text, emotion)
+        return result
+
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Erreur SHAP explain : {e}")
+        raise HTTPException(status_code=500, detail="Erreur SHAP.")
 
 
 # ============================================

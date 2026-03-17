@@ -87,6 +87,31 @@ class Quest(BaseModel):
     estimated_duration: int = Field(default=15, ge=5, description="Durée totale estimée en minutes")
 
 
+class QuestStepV2(BaseModel):
+    """Étape de quête (format v2: step_num + instruction + duration_seconds)."""
+    step_num: int = Field(..., ge=1, description="Numéro de l'étape")
+    instruction: str = Field(..., description="Instruction détaillée")
+    duration_seconds: int = Field(default=60, ge=10, description="Durée en secondes")
+
+
+class QuestReward(BaseModel):
+    """Récompense d'une quête terminée."""
+    xp: int = Field(default=50, ge=10, description="Points XP gagnés")
+    badge: str = Field(default="", description="Badge débloqué")
+    message: str = Field(default="", description="Message de félicitation")
+
+
+class QuestV2(BaseModel):
+    """Quête thérapeutique v2 (format étape 4)."""
+    id: str = Field(..., description="Identifiant unique")
+    title: str = Field(..., description="Titre de la quête")
+    description: str = Field(..., description="Description narrative")
+    emotion_target: str = Field(..., description="Émotion ciblée")
+    steps: list[QuestStepV2] = Field(..., description="Étapes de la quête")
+    reward: QuestReward = Field(..., description="Récompense")
+    difficulty: int = Field(default=3, ge=1, le=5, description="Difficulté (1-5)")
+
+
 # ============================================
 # Modèles — Chat
 # ============================================

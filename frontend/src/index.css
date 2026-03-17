@@ -5,7 +5,8 @@
 @tailwind utilities;
 
 /* ============================================
-   MindQuest — Design System RPG
+   MindQuest — Design System RPG v2
+   Palette: #0a0a1a | #6d28d9 | #10b981 | #f3f4f6
    ============================================ */
 
 @layer base {
@@ -13,13 +14,16 @@
     --color-bg-primary: #0a0a1a;
     --color-bg-secondary: #12122a;
     --color-bg-card: #1a1a3a;
-    --color-text-primary: #e8e8f0;
+    --color-text-primary: #f3f4f6;
     --color-text-secondary: #9898b8;
-    --color-accent: #8040ff;
-    --color-accent-glow: rgba(128, 64, 255, 0.4);
-    --color-gold: #ffd700;
-    --color-health: #22c55e;
+    --color-accent: #6d28d9;
+    --color-accent-glow: rgba(109, 40, 217, 0.4);
+    --color-emerald: #10b981;
+    --color-gold: #f59e0b;
+    --color-health: #10b981;
     --color-danger: #ef4444;
+    --color-joy: #f59e0b;
+    --color-sadness: #3b82f6;
   }
 
   * {
@@ -34,10 +38,9 @@
     color: var(--color-text-primary);
     min-height: 100vh;
     overflow-x: hidden;
-    /* Texture de fond subtile */
     background-image:
-      radial-gradient(ellipse at 20% 80%, rgba(106, 27, 255, 0.08) 0%, transparent 50%),
-      radial-gradient(ellipse at 80% 20%, rgba(128, 64, 255, 0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 20% 80%, rgba(109, 40, 217, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(16, 185, 129, 0.05) 0%, transparent 50%),
       radial-gradient(ellipse at 50% 50%, rgba(30, 30, 80, 0.3) 0%, transparent 70%);
     background-attachment: fixed;
   }
@@ -48,151 +51,256 @@
     letter-spacing: 0.02em;
   }
 
-  /* Scrollbar personnalisée */
-  ::-webkit-scrollbar {
-    width: 8px;
-  }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--color-accent); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #8b5cf6; }
 
-  ::-webkit-scrollbar-track {
-    background: var(--color-bg-secondary);
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: var(--color-accent);
-    border-radius: 4px;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: #9960ff;
-  }
+  .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+  .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+  .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(109,40,217,0.3); border-radius: 2px; }
 }
 
 @layer components {
-  /* Carte glassmorphism RPG */
+  /* ---- Carte glassmorphism RPG ---- */
   .card-glass {
     @apply bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 shadow-lg;
     transition: all 0.3s ease;
   }
-
   .card-glass:hover {
     @apply bg-white/10 border-white/20;
-    box-shadow: 0 0 30px rgba(128, 64, 255, 0.15);
+    box-shadow: 0 0 30px rgba(109, 40, 217, 0.12);
   }
 
-  /* Bouton magique */
+  /* ---- Carte parchemin médiéval ---- */
+  .card-parchment {
+    @apply rounded-2xl border shadow-lg;
+    background: linear-gradient(135deg, rgba(30, 25, 40, 0.9) 0%, rgba(35, 25, 50, 0.85) 100%);
+    border-color: rgba(139, 92, 246, 0.2);
+    position: relative;
+    overflow: hidden;
+  }
+  .card-parchment::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #6d28d9, #10b981, transparent);
+  }
+  .card-parchment::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(109,40,217,0.3), transparent);
+  }
+
+  /* ---- Bouton magique ---- */
   .btn-magic {
     @apply px-6 py-3 rounded-xl font-semibold text-white transition-all duration-300;
-    background: linear-gradient(135deg, #6a1bff 0%, #8040ff 50%, #9b6aff 100%);
-    box-shadow: 0 4px 15px rgba(106, 27, 255, 0.3);
+    background: linear-gradient(135deg, #6d28d9 0%, #7c3aed 50%, #8b5cf6 100%);
+    box-shadow: 0 4px 15px rgba(109, 40, 217, 0.3);
   }
-
   .btn-magic:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 25px rgba(106, 27, 255, 0.5);
+    box-shadow: 0 6px 25px rgba(109, 40, 217, 0.5);
   }
-
   .btn-magic:active {
     transform: translateY(0);
-    box-shadow: 0 2px 10px rgba(106, 27, 255, 0.3);
+    box-shadow: 0 2px 10px rgba(109, 40, 217, 0.3);
   }
 
-  /* Badge d'émotion */
+  /* ---- Bouton émeraude ---- */
+  .btn-emerald {
+    @apply px-6 py-3 rounded-xl font-semibold text-white transition-all duration-300;
+    background: linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%);
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+  }
+  .btn-emerald:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(16, 185, 129, 0.5);
+  }
+
+  /* ---- Badge d'émotion ---- */
   .emotion-badge {
     @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold;
     backdrop-filter: blur(10px);
   }
 
-  /* Barre XP */
+  /* ---- Badge pulsant ---- */
+  .emotion-badge-pulse {
+    @apply inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold;
+    animation: badge-pulse 2s ease-in-out infinite;
+  }
+  @keyframes badge-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(109, 40, 217, 0.4); }
+    50% { box-shadow: 0 0 0 8px rgba(109, 40, 217, 0); }
+  }
+
+  /* ---- Barre XP ---- */
   .xp-bar {
     @apply h-3 rounded-full overflow-hidden;
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.08);
   }
-
   .xp-bar-fill {
     @apply h-full rounded-full transition-all duration-1000 ease-out;
-    background: linear-gradient(90deg, #6a1bff, #ffd700);
+    background: linear-gradient(90deg, #6d28d9, #10b981, #f59e0b);
+    background-size: 200% 100%;
+    animation: xp-shimmer 3s linear infinite;
+  }
+  @keyframes xp-shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: 0 0; }
   }
 
-  /* Texte gradient */
+  /* ---- Barre de vie ---- */
+  .hp-bar {
+    @apply h-2 rounded-full overflow-hidden;
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .hp-bar-fill {
+    @apply h-full rounded-full transition-all duration-700 ease-out;
+    background: linear-gradient(90deg, #ef4444, #10b981);
+  }
+
+  /* ---- Texte gradient ---- */
   .text-gradient {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, #9b6aff 0%, #ff6347 50%, #ffd700 100%);
+    background-image: linear-gradient(135deg, #8b5cf6 0%, #10b981 50%, #f59e0b 100%);
+  }
+  .text-gradient-purple {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%);
   }
 
-  /* Bordure animée */
+  /* ---- Bordure animée ---- */
   .border-glow {
     position: relative;
     overflow: hidden;
   }
-
   .border-glow::before {
     content: '';
     position: absolute;
     inset: -2px;
     z-index: -1;
     border-radius: inherit;
-    background: linear-gradient(135deg, #6a1bff, #ff6347, #ffd700, #6a1bff);
+    background: linear-gradient(135deg, #6d28d9, #10b981, #f59e0b, #6d28d9);
     background-size: 300% 300%;
     animation: gradient-rotate 4s ease infinite;
     opacity: 0.6;
   }
-
   @keyframes gradient-rotate {
     0%, 100% { background-position: 0% 50%; }
     50% { background-position: 100% 50%; }
   }
 
-  /* Particules de fond */
-  .particles {
+  /* ---- Particules de fond ---- */
+  .particles-container {
     position: fixed;
     inset: 0;
     z-index: 0;
     pointer-events: none;
     overflow: hidden;
   }
-
   .particle {
     position: absolute;
-    width: 4px;
-    height: 4px;
     border-radius: 50%;
-    background: rgba(128, 64, 255, 0.3);
     animation: float-particle linear infinite;
   }
+  .particle-sm { width: 2px; height: 2px; background: rgba(109, 40, 217, 0.3); }
+  .particle-md { width: 3px; height: 3px; background: rgba(16, 185, 129, 0.25); }
+  .particle-lg { width: 4px; height: 4px; background: rgba(245, 158, 11, 0.2); }
 
   @keyframes float-particle {
-    0% {
-      transform: translateY(100vh) rotate(0deg);
-      opacity: 0;
-    }
-    20% {
-      opacity: 1;
-    }
-    80% {
-      opacity: 1;
-    }
-    100% {
-      transform: translateY(-10vh) rotate(720deg);
-      opacity: 0;
-    }
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 0.8; }
+    100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ---- Étoiles scintillantes ---- */
+  .stars-container {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.1; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.5); }
+  }
+
+  /* ---- Éclat magique ---- */
+  .magic-glow {
+    position: relative;
+  }
+  .magic-glow::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgba(109,40,217,0.3), rgba(16,185,129,0.2));
+    filter: blur(8px);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .magic-glow:hover::after {
+    opacity: 1;
+  }
+
+  /* ---- Animation d'apparition ---- */
+  .animate-appear {
+    animation: appear 0.5s ease-out forwards;
+  }
+  @keyframes appear {
+    from { opacity: 0; transform: translateY(20px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* ---- Flottement ---- */
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* ---- Lueur pulsante ---- */
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite;
+  }
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 0 5px rgba(109,40,217,0.3); }
+    50% { box-shadow: 0 0 20px rgba(109,40,217,0.6), 0 0 40px rgba(109,40,217,0.2); }
+  }
+
+  /* ---- Fond de brume ---- */
+  .mist-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 30% 90%, rgba(109,40,217,0.04) 0%, transparent 60%),
+      radial-gradient(ellipse at 70% 10%, rgba(16,185,129,0.03) 0%, transparent 60%);
   }
 }
 
 @layer utilities {
-  /* Utilitaire de lueur */
-  .glow-purple {
-    box-shadow: 0 0 20px rgba(128, 64, 255, 0.5), 0 0 40px rgba(128, 64, 255, 0.2);
-  }
-
-  .glow-gold {
-    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5), 0 0 40px rgba(255, 215, 0, 0.2);
-  }
-
-  .glow-red {
-    box-shadow: 0 0 20px rgba(255, 99, 71, 0.5), 0 0 40px rgba(255, 99, 71, 0.2);
-  }
-
-  .text-shadow-glow {
-    text-shadow: 0 0 10px rgba(128, 64, 255, 0.5), 0 0 30px rgba(128, 64, 255, 0.3);
-  }
+  .glow-purple { box-shadow: 0 0 20px rgba(109,40,217,0.5), 0 0 40px rgba(109,40,217,0.2); }
+  .glow-gold { box-shadow: 0 0 20px rgba(245,158,11,0.5), 0 0 40px rgba(245,158,11,0.2); }
+  .glow-emerald { box-shadow: 0 0 20px rgba(16,185,129,0.5), 0 0 40px rgba(16,185,129,0.2); }
+  .glow-red { box-shadow: 0 0 20px rgba(239,68,68,0.5), 0 0 40px rgba(239,68,68,0.2); }
+  .text-shadow-glow { text-shadow: 0 0 10px rgba(109,40,217,0.5), 0 0 30px rgba(109,40,217,0.3); }
+  .text-shadow-emerald { text-shadow: 0 0 10px rgba(16,185,129,0.5), 0 0 30px rgba(16,185,129,0.3); }
 }

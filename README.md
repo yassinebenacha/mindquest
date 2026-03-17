@@ -35,7 +35,7 @@
 ```
 mindquest/
 ├── backend/
-│   ├── main.py                    # API FastAPI (6 endpoints)
+│   ├── main.py                    # API FastAPI (7 endpoints)
 │   ├── emotion_detector.py        # Détection d'émotions (DistilBERT)
 │   ├── quest_generator.py         # Génération de quêtes (Gemini)
 │   ├── rag_engine.py              # Moteur RAG (LangChain + Qdrant)
@@ -49,6 +49,7 @@ mindquest/
 │   ├── src/
 │   │   ├── components/
 │   │   │   ├── ChatInterface.jsx      # Chat RPG avec Sage
+│   │   │   ├── EmotionDisplay.jsx     # Affichage émotion FR + emoji
 │   │   │   ├── EmotionRadar.jsx       # Radar des 6 émotions
 │   │   │   ├── QuestCard.jsx          # Carte de quête interactive
 │   │   │   └── ShapExplanation.jsx    # Visualisation SHAP
@@ -118,13 +119,63 @@ docker compose up --build
 | Méthode | Endpoint | Description |
 |---------|----------|-------------|
 | `GET` | `/api/health` | État de santé de l'API |
-| `POST` | `/api/analyze` | Analyse d'émotion d'un texte |
+| `POST` | `/api/analyze` | Analyse d'émotion d'un texte (format complet) |
+| `POST` | `/api/emotion` | Détection d'émotion simplifiée (FR + emoji) |
 | `POST` | `/api/quest` | Génération de quête thérapeutique |
 | `POST` | `/api/chat` | Chat complet (émotion + réponse + quête) |
 | `GET` | `/api/explain/{session_id}` | Explication SHAP |
 | `GET` | `/api/session/{session_id}` | Données de session |
 
+### Exemple `/api/emotion`
+
+```bash
+curl -X POST http://localhost:8000/api/emotion \
+  -H "Content-Type: application/json" \
+  -d '{"text": "Je me sens très anxieux"}'
+```
+
+```json
+{
+  "emotion": "fear",
+  "emotion_fr": "Anxiété",
+  "emoji": "😰",
+  "confidence": 0.9842,
+  "all_scores": {
+    "fear": 0.9842, "sadness": 0.0081,
+    "anger": 0.0034, "joy": 0.0022,
+    "surprise": 0.0012, "love": 0.0009
+  }
+}
+```
+
 📖 Documentation interactive : `http://localhost:8000/docs`
+
+---
+
+## 🧠 Pipeline RAG
+
+Le moteur RAG charge **25 techniques CBT** (Thérapie Cognitivo-Comportementale) et les utilise comme contexte pour le mentor Sage :
+
+```
+Message joueur → Détection émotion → Recherche CBT pertinente → Prompt Sage + contexte → Réponse personnalisée
+```
+
+**Catégories CBT couvertes** : anxiété, tristesse, colère, pensées négatives, respiration, mindfulness
+
+### Endpoint `/api/chat/mentor`
+
+```bash
+curl -X POST http://localhost:8000/api/chat/mentor \
+  -H "Content-Type: application/json" \
+  -d '{"message": "Je me sens stressé", "emotion": "fear", "history": []}'
+```
+
+```json
+{
+  "reply": "🛡️ Courageux héros, le stress est un signal...",
+  "technique_used": "Respiration 4-7-8"
+}
+```
 
 ---
 
@@ -169,3 +220,102 @@ Projet open-source développé pour le Hackathon **Game4Health** — iSMAGi, Rab
 ⚔️ *Que ta quête te mène vers la sérénité* ⚔️
 
 </div>
+---
+
+## ⚔️ Game Engine — Adaptation des Quêtes
+
+| Émotion | Quête | Thème | Difficulté |
+|---------|-------|-------|-----------|
+| Fear | 🌬️ Quête du Souffle | Respiration 4-7-8, ancrage | ⭐ |
+| Sadness | ✨ Quête de Lumière | Gratitude, connexion sociale | ⭐⭐ |
+| Anger | 🔨 Quête du Forgeron | Expression créative, mouvement | ⭐⭐⭐ |
+| Joy | 🗺️ Quête de l'Explorateur | Défis cognitifs | ⭐⭐⭐⭐ |
+| Surprise / Love | 🔮 Quête du Sage | Introspection, mindfulness | ⭐⭐⭐ |
+
+---
+
+## 🏥 Dashboard Médecin
+
+Interface professionnelle de suivi avec :
+- **Timeline émotionnelle** — graphique Recharts (LineChart)
+- **Score de bien-être** (0-100) — gauge SVG animée
+- **Répartition des émotions** — PieChart interactif
+- **Statistiques quêtes** — complétées, taux, sessions
+
+### Calcul du Score de Bien-être
+```
+score = 50 + (joy×20 + love×15 + surprise×10 - fear×10 - sadness×8 - anger×5 + quests_completed×5)
+clamp(0, 100)
+```
+
+---
+
+## 🔍 SHAP Explainability
+
+Chaque prédiction d'émotion est expliquée par les **5 mots les plus influents** (analyse lexicale + SHAP).
+
+| Endpoint | Description |
+|----------|-------------|
+| `POST /api/shap/explain` | Top 5 mots + explication textuelle |
+| `GET /api/report/{player_id}` | Rapport complet (timeline + SHAP + score) |
+| `POST /api/session` | Sauvegarder une entrée de session |
+
+---
+
+## 🎨 Design System & UI Immersive
+
+L'interface de jeu a été pensée pour l'immersion avec un thème "Dark Fantasy" :
+- **Palette** : Fond `#0a0a1a`, Accents Violet (`#6d28d9`), Émeraude (`#10b981`), Or (`#f59e0b`)
+- **Composants** : Cartes style "parchemin médiéval", boutons magiques, barres de vie et XP animées (gradient shimmer).
+- **Effets (CSS Only)** : Particules flottantes, étoiles scintillantes, brume dynamique, lueurs (glow) sur les éléments interactifs.
+- **Onboarding Cynématique** : Animation d'introduction avec orbes émotionnelles flottantes.
+
+*(Ajouter captures d'écran dans le dossier `screenshots/` après le déploiement)*
+
+---
+
+## 🚀 Déploiement
+
+### Backend (Render)
+```bash
+# Automatique via render.yaml
+# URL: https://mindquest-api.onrender.com
+```
+
+### Frontend (Vercel)
+```bash
+cd frontend
+npx vercel --prod
+# URL: https://mindquest.vercel.app
+```
+
+### Variables d'environnement requises
+| Variable | Où | Description |
+|----------|-----|-------------|
+| `GEMINI_API_KEY` | Backend | Clé API Google Gemini |
+| `VITE_API_URL` | Frontend | URL du backend déployé |
+
+---
+
+## 🧪 Tests
+
+```bash
+cd backend
+pip install pytest pytest-asyncio
+pytest tests/ -v
+```
+
+25+ tests couvrant :
+- ✅ Health check
+- ✅ Détection d'émotions (3 cas + edge cases)
+- ✅ Génération de quêtes (2 émotions + validation)
+- ✅ Chat mentor (basique + historique)
+- ✅ Sessions + Rapport médecin
+- ✅ SHAP explain
+- ✅ Robustesse (XSS, texte long, inputs invalides)
+
+📖 **[Référence API complète](docs/API_REFERENCE.md)**
+
+---
+
+> **Statut** : ✅ Étape 7/8 — Tests, Stabilisation & Déploiement (Fait) — **PRÊT POUR LE HACKATHON** 🎮
