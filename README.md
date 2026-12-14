@@ -11,6 +11,7 @@
 [![HuggingFace](https://img.shields.io/badge/HuggingFace-FFD21E?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co)
 [![TailwindCSS](https://img.shields.io/badge/Tailwind-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
 [![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)](https://docker.com)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue?style=flat-square)](LICENSE)
 
 **Un RPG thérapeutique alimenté par l'IA pour le bien-être mental**
 
@@ -211,6 +212,8 @@ curl -X POST http://localhost:8000/api/chat/mentor \
 ## 📄 Licence
 
 Projet open-source développé pour le Hackathon **Game4Health** — iSMAGi, Rabat 🇲🇦
+
+Distribué sous licence [Apache 2.0](LICENSE).
 
 ---
 
