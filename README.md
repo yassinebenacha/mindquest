@@ -4,6 +4,7 @@
 
 ![MindQuest Banner](https://img.shields.io/badge/MindQuest-RPG%20Thérapeutique-8040ff?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0xMiAyTDIgN2wxMCA1IDEwLTV6TTIgMTdsMTAgNSAxMC01TTIgMTJsMTAgNSAxMC01Ii8+PC9zdmc+)
 
+[![CI](https://github.com/yassinebenacha/mindquest/actions/workflows/ci.yml/badge.svg)](https://github.com/yassinebenacha/mindquest/actions/workflows/ci.yml)
 [![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
 [![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev)
 [![Gemini](https://img.shields.io/badge/Gemini%20AI-4285F4?style=flat-square&logo=google&logoColor=white)](https://ai.google.dev)
@@ -299,20 +300,25 @@ npx vercel --prod
 
 ## 🧪 Tests
 
+Les tests backend tournent hors ligne : pas de GPU, pas de clé Gemini, pas de Qdrant,
+et le modèle DistilBERT n'est pas téléchargé (un petit classifieur à mots-clés le
+remplace, voir `backend/tests/conftest.py`). Les sessions de test sont écrites dans un
+dossier temporaire, jamais dans `backend/data/sessions.json`.
+
 ```bash
 cd backend
-pip install pytest pytest-asyncio
-pytest tests/ -v
+pip install -r requirements-test.txt
+pytest tests -v --cov=. --cov-report=term-missing
 ```
 
-25+ tests couvrant :
-- ✅ Health check
-- ✅ Détection d'émotions (3 cas + edge cases)
-- ✅ Génération de quêtes (2 émotions + validation)
-- ✅ Chat mentor (basique + historique)
-- ✅ Sessions + Rapport médecin
-- ✅ SHAP explain
-- ✅ Robustesse (XSS, texte long, inputs invalides)
+48 tests couvrent tous les endpoints : health, `/api/emotion`, `/api/analyze`
+(y compris le 503 quand le modèle est indisponible), `/api/quest` et
+`/api/quest/generate` (avec le cache), `/api/chat`, `/api/chat/mentor`,
+`/api/session`, `/api/explain`, `/api/shap/explain` et le score du rapport médecin.
+
+La CI GitHub Actions (`.github/workflows/ci.yml`) lance ces tests sur Python 3.11 et
+3.12, puis `npm ci` et `npm run build` pour le frontend. `npm run lint` est aussi
+lancé mais ne bloque pas encore : le frontend a 35 erreurs ESLint à corriger.
 
 📖 **[Référence API complète](docs/API_REFERENCE.md)**
 
